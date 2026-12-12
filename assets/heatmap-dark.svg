@@ -11,7 +11,7 @@
   @keyframes loopdraw { 0% { stroke-dashoffset: 1; } 28% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
   @keyframes looppop { 0%, 6% { opacity: 0; transform: translateY(8px); } 18%, 100% { opacity: 1; transform: none; } }
   @keyframes loopfade { 0%, 8% { opacity: 0; } 20%, 100% { opacity: 1; } }
-  @keyframes wave { 0%, 55%, 100% { transform: scale(1); } 68% { transform: scale(.4); } 80% { transform: scale(1); } }
+  @keyframes wave { 0%, 50%, 100% { transform: scale(1); opacity: 1; } 64% { transform: scale(.45); opacity: .55; } 78% { transform: scale(1.08); opacity: 1; } }
   @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.9); opacity: .45; } }
   @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
   @keyframes sweep { 0% { transform: translateX(-90px) skewX(-18deg); } 35%, 100% { transform: translateX(460px) skewX(-18deg); } }
@@ -21,9 +21,11 @@
   @keyframes spinrev { to { transform: rotate(-360deg); } }
   @keyframes slidewave { 0% { transform: translateX(0); } 100% { transform: translateX(-420px); } }
   @keyframes barsway { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+  @keyframes glide { 0% { transform: translateX(-140px); opacity: 0; } 15%, 85% { opacity: 1; } 100% { transform: translateX(920px); opacity: 0; } }
+  @keyframes scanline { 0% { transform: translateY(-24px); opacity: 0; } 20%, 80% { opacity: .16; } 100% { transform: translateY(360px); opacity: 0; } }
 </style>
 <rect x=".5" y=".5" width="839" height="271" rx="22" fill="#000000" stroke="#2c2c2e"/>
-<text x="32" y="46" font-size="21" font-weight="600" letter-spacing="-.4" class="fade">207 contributions in the last year</text><text x="32" y="68" font-size="13" class="sub fade" style="animation-delay:.1s">Current streak 1 day  ·  longest 6 days</text>
+<text x="32" y="46" font-size="21" font-weight="600" letter-spacing="-.4" class="fade">209 contributions in the last year</text><text x="32" y="68" font-size="13" class="sub fade" style="animation-delay:.1s">Current streak 1 day  ·  longest 6 days</text>
 <text x="60" y="102" font-size="11" class="sub fade">Dec</text>
 <rect x="60" y="196" width="11" height="11" rx="3" fill="#1c1c1e" style="transform-box:fill-box;transform-origin:center;animation:fade .5s ease 0.200s both, wave 6s ease-in-out 1.590s infinite"><title>0 contributions on 2025-12-13</title></rect>
 <rect x="74" y="112" width="11" height="11" rx="3" fill="#1c1c1e" style="transform-box:fill-box;transform-origin:center;animation:fade .5s ease 0.218s both, wave 6s ease-in-out 1.570s infinite"><title>0 contributions on 2025-12-14</title></rect>
@@ -401,7 +403,7 @@
 <rect x="788" y="154" width="11" height="11" rx="3" fill="#1c1c1e" style="transform-box:fill-box;transform-origin:center;animation:fade .5s ease 1.136s both, wave 6s ease-in-out 5.185s infinite"><title>0 contributions on 2026-12-09</title></rect>
 <rect x="788" y="168" width="11" height="11" rx="3" fill="#1c1c1e" style="transform-box:fill-box;transform-origin:center;animation:fade .5s ease 1.136s both, wave 6s ease-in-out 5.200s infinite"><title>0 contributions on 2026-12-10</title></rect>
 <rect x="788" y="182" width="11" height="11" rx="3" fill="#1c1c1e" style="transform-box:fill-box;transform-origin:center;animation:fade .5s ease 1.136s both, wave 6s ease-in-out 5.215s infinite"><title>0 contributions on 2026-12-11</title></rect>
-<rect x="788" y="196" width="11" height="11" rx="3" fill="#12452a" style="transform-box:fill-box;transform-origin:center;animation:fade .5s ease 1.136s both, wave 6s ease-in-out 5.230s infinite"><title>5 contributions on 2026-12-12</title></rect>
+<rect x="788" y="196" width="11" height="11" rx="3" fill="#12452a" style="transform-box:fill-box;transform-origin:center;animation:fade .5s ease 1.136s both, wave 6s ease-in-out 5.230s infinite"><title>7 contributions on 2026-12-12</title></rect>
 <text x="32" y="135.5" font-size="10.5" class="sub">Mon</text>
 <text x="32" y="163.5" font-size="10.5" class="sub">Wed</text>
 <text x="32" y="191.5" font-size="10.5" class="sub">Fri</text>

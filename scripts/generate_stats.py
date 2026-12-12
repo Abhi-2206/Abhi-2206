@@ -332,7 +332,7 @@ def base_css(t: dict) -> str:
   @keyframes loopdraw {{ 0% {{ stroke-dashoffset: 1; }} 28% {{ stroke-dashoffset: 0; }} 100% {{ stroke-dashoffset: 0; }} }}
   @keyframes looppop {{ 0%, 6% {{ opacity: 0; transform: translateY(8px); }} 18%, 100% {{ opacity: 1; transform: none; }} }}
   @keyframes loopfade {{ 0%, 8% {{ opacity: 0; }} 20%, 100% {{ opacity: 1; }} }}
-  @keyframes wave {{ 0%, 55%, 100% {{ transform: scale(1); }} 68% {{ transform: scale(.4); }} 80% {{ transform: scale(1); }} }}
+  @keyframes wave {{ 0%, 50%, 100% {{ transform: scale(1); opacity: 1; }} 64% {{ transform: scale(.45); opacity: .55; }} 78% {{ transform: scale(1.08); opacity: 1; }} }}
   @keyframes pulse {{ 0%, 100% {{ transform: scale(1); opacity: 1; }} 50% {{ transform: scale(1.9); opacity: .45; }} }}
   @keyframes bob {{ 0%, 100% {{ transform: translateY(0); }} 50% {{ transform: translateY(-3px); }} }}
   @keyframes sweep {{ 0% {{ transform: translateX(-90px) skewX(-18deg); }} 35%, 100% {{ transform: translateX(460px) skewX(-18deg); }} }}
@@ -342,6 +342,8 @@ def base_css(t: dict) -> str:
   @keyframes spinrev {{ to {{ transform: rotate(-360deg); }} }}
   @keyframes slidewave {{ 0% {{ transform: translateX(0); }} 100% {{ transform: translateX(-420px); }} }}
   @keyframes barsway {{ 0%, 100% {{ transform: scaleY(.35); }} 50% {{ transform: scaleY(1); }} }}
+  @keyframes glide {{ 0% {{ transform: translateX(-140px); opacity: 0; }} 15%, 85% {{ opacity: 1; }} 100% {{ transform: translateX(920px); opacity: 0; }} }}
+  @keyframes scanline {{ 0% {{ transform: translateY(-24px); opacity: 0; }} 20%, 80% {{ opacity: .16; }} 100% {{ transform: translateY(360px); opacity: 0; }} }}
 """
 
 
@@ -420,7 +422,28 @@ def card_banner(d: dict, t: dict) -> str:
         for cx, cy, r, col, dl, du in (
             (520, 150, 3, t["accent"], 0, 5), (600, 95, 4, t["green"], 1.2, 6.5), (690, 170, 2.5, t["accent"], .6, 4.5),
             (740, 80, 3.5, t["orange"], 2, 7), (800, 140, 2.5, t["green"], 1.6, 5.5), (470, 70, 2.5, t["orange"], 2.6, 6),
+            (555, 45, 2, t["accent"], .9, 5.2), (645, 195, 2, t["green"], 1.8, 6.1), (785, 55, 2, t["accent"], .3, 4.8),
         )
+    )
+    stars = "".join(
+        f'<circle cx="{sx}" cy="{sy}" r="{sr}" fill="{t["sub"]}" opacity=".35" style="animation:twinkle {sd}s ease-in-out {sl}s infinite"/>'
+        for sx, sy, sr, sd, sl in (
+            (440, 36, 1.3, 2.4, 0), (500, 118, 1.4, 3.1, .5), (580, 168, 1.2, 2.7, 1.1),
+            (635, 52, 1.5, 3.4, .3), (710, 128, 1.2, 2.2, .9), (775, 182, 1.4, 2.9, 1.4),
+            (812, 92, 1.3, 3.2, .7), (415, 192, 1.2, 2.6, 1.2),
+        )
+    )
+    grid_lines = "".join(
+        f'<line x1="{gx}" y1="0" x2="{gx}" y2="{h}" stroke="{t["border"]}" stroke-width=".6" opacity=".32"/>'
+        for gx in range(440, W, 48)
+    ) + "".join(
+        f'<line x1="420" y1="{gy}" x2="{W}" y2="{gy}" stroke="{t["border"]}" stroke-width=".6" opacity=".32"/>'
+        for gy in range(36, h, 48)
+    )
+    telem = "".join(
+        f'<rect x="{W-62+i*6}" y="38" width="3" height="14" rx="1.5" fill="{col}" opacity=".8" '
+        f'style="transform-box:fill-box;transform-origin:50% 100%;animation:barsway {1.0+(i%3)*.22:.2f}s ease-in-out {i*.13:.2f}s infinite"/>'
+        for i, col in enumerate((t["accent"], t["green"], t["orange"], t["accent"], t["green"]))
     )
     wave_path1 = (
         f"M0,222 Q105,204 210,222 T420,222 T630,222 T840,222 T1050,222 T1260,222 "
@@ -432,32 +455,41 @@ def card_banner(d: dict, t: dict) -> str:
     )
     body = f"""
 <defs>
-  <radialGradient id="g1"><stop offset="0" stop-color="{t['accent']}" stop-opacity=".34"/><stop offset="1" stop-color="{t['accent']}" stop-opacity="0"/></radialGradient>
-  <radialGradient id="g2"><stop offset="0" stop-color="{t['green']}" stop-opacity=".28"/><stop offset="1" stop-color="{t['green']}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="g1"><stop offset="0" stop-color="{t['accent']}" stop-opacity=".36"/><stop offset="1" stop-color="{t['accent']}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="g2"><stop offset="0" stop-color="{t['green']}" stop-opacity=".30"/><stop offset="1" stop-color="{t['green']}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="bgline" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="{t['accent']}"/><stop offset=".5" stop-color="{t['green']}"/><stop offset="1" stop-color="{t['orange']}"/>
+  </linearGradient>
   <clipPath id="cl"><rect width="{W}" height="{h}" rx="22"/></clipPath>
   <clipPath id="pl"><rect x="{x0}" y="34" width="{pill_w:.0f}" height="28" rx="14"/></clipPath>
+  <clipPath id="ul"><rect x="{x0}" y="152" width="220" height="3" rx="1.5"/></clipPath>
   {''.join(defs)}
 </defs>
 <g clip-path="url(#cl)">
+  {grid_lines}
   <g class="orb1"><circle cx="520" cy="60" r="210" fill="url(#g1)"/></g>
   <g class="orb2"><circle cx="760" cy="200" r="190" fill="url(#g2)"/></g>
-  <g class="ring1" opacity=".32">
-    <circle cx="730" cy="116" r="88" fill="none" stroke="{t['accent']}" stroke-width="1.2" stroke-dasharray="6 8"/>
-    <circle cx="818" cy="116" r="3.5" fill="{t['accent']}"/>
+  <g class="ring1" opacity=".36">
+    <circle cx="730" cy="116" r="88" fill="none" stroke="{t['accent']}" stroke-width="1.3" stroke-dasharray="6 8"/>
+    <circle cx="818" cy="116" r="4" fill="{t['accent']}"/>
   </g>
-  <g class="ring2" opacity=".36">
-    <circle cx="730" cy="116" r="56" fill="none" stroke="{t['green']}" stroke-width="1.2" stroke-dasharray="4 6"/>
-    <circle cx="674" cy="116" r="3" fill="{t['green']}"/>
+  <g class="ring2" opacity=".40">
+    <circle cx="730" cy="116" r="56" fill="none" stroke="{t['green']}" stroke-width="1.3" stroke-dasharray="4 6"/>
+    <circle cx="674" cy="116" r="3.5" fill="{t['green']}"/>
   </g>
-  <path class="wave1" d="{wave_path1}" fill="{t['accent']}" opacity=".09"/>
-  <path class="wave2" d="{wave_path2}" fill="{t['green']}" opacity=".09"/>
+  <path class="wave1" d="{wave_path1}" fill="{t['accent']}" opacity=".11"/>
+  <path class="wave2" d="{wave_path2}" fill="{t['green']}" opacity=".10"/>
+  {stars}
   {dots}
 </g>
 <rect class="pill rise" x="{x0}" y="34" width="{pill_w:.0f}" height="28" rx="14"/>
 <g clip-path="url(#pl)"><rect x="{x0}" y="34" width="56" height="28" fill="{t['accent']}" opacity=".16" style="animation:sweep 5.5s ease-in-out 1s infinite"/></g>
 <circle class="rise" cx="{x0+16}" cy="48" r="4" fill="{t['green']}" style="transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite"/>
 <text class="rise sub" x="{x0+28}" y="52.5" font-size="12.5" font-weight="500" style="animation-delay:.1s">{escape(PILL)}</text>
-<text class="rise" x="{PAD+6}" y="140" font-size="58" font-weight="700" letter-spacing="-2" style="animation-delay:.2s">{escape(d['name'])}</text>
+{telem}
+<text class="rise" x="{PAD+6}" y="138" font-size="58" font-weight="700" letter-spacing="-2" style="animation-delay:.2s">{escape(d['name'])}</text>
+<rect x="{x0}" y="152" width="220" height="3" rx="1.5" fill="url(#bgline)" opacity=".85" style="transform-box:fill-box;transform-origin:0 50%;animation:loopgrowx 9s cubic-bezier(.2,.8,.2,1) .2s infinite both"/>
+<g clip-path="url(#ul)"><rect x="{x0}" y="152" width="48" height="3" fill="#ffffff" opacity=".6" style="animation:sweep 4.5s ease-in-out 1.2s infinite"/></g>
 {''.join(tags)}
 """
     return wrap(W, h, css, body, t, card=False)
@@ -705,18 +737,264 @@ def card_stack(d: dict, t: dict) -> str:
     return wrap(W, h, "", f"<defs>{''.join(defs)}</defs>" + "\n".join(out), t)
 
 
+def card_about(d: dict, t: dict) -> str:
+    h = 342
+    mono = "'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+    kw = t["accent"]
+    st = t["green"]
+    tp = t["orange"]
+    nm = t["text"]
+    cm = t["sub"]
+    lines = [
+        [(kw, "from "), (nm, "dataclasses "), (kw, "import "), (nm, "dataclass, field")],
+        [(tp, "@dataclass")],
+        [(kw, "class "), (tp, "Developer"), (nm, ":")],
+        [(nm, "    name: "), (tp, "str "), (nm, "= "), (st, '"Abhigyan Ganguly"')],
+        [(nm, "    role: "), (tp, "str "), (nm, "= "), (st, '"B.Tech CSE student"')],
+        [(nm, "    languages: "), (tp, "list "), (nm, "= ["), (st, '"Python"'), (nm, ", "), (st, '"C++"'), (nm, ", "), (st, '"JavaScript"'), (nm, "]")],
+        [(nm, "    focus: "), (tp, "list "), (nm, "= ["), (st, '"CP"'), (nm, ", "), (st, '"Backend"'), (nm, ", "), (st, '"GSoC 2027"'), (nm, "]")],
+        [(kw, "    def "), (tp, "mindset"), (nm, "(self) -> "), (tp, "str"), (nm, ": "), (kw, "return "), (st, '"Build. Break. Learn. Repeat."')],
+    ]
+    out = [
+        '<defs><clipPath id="ac"><rect x=".5" y=".5" width="839" height="341" rx="22"/></clipPath></defs>',
+        '<g clip-path="url(#ac)">',
+        f'<rect x="0" y="0" width="{W}" height="44" fill="{t["tile"]}"/>',
+        f'<line x1="0" x2="{W}" y1="44" y2="44" stroke="{t["border"]}"/>',
+        f'<circle cx="26" cy="22" r="6" fill="#ff5f57" style="animation:twinkle 3.2s ease-in-out infinite"/>',
+        f'<circle cx="46" cy="22" r="6" fill="#febc2e" style="animation:twinkle 3.2s ease-in-out .4s infinite"/>',
+        f'<circle cx="66" cy="22" r="6" fill="#28c840" style="animation:twinkle 3.2s ease-in-out .8s infinite"/>',
+        f'<text x="{W//2}" y="26" font-size="12.5" font-weight="500" text-anchor="middle" class="sub" style="font-family:{mono}">developer.py  —  Abhi-2206</text>',
+        f'<circle cx="{W-116}" cy="22" r="4" fill="{t["green"]}" style="transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite"/>',
+        f'<text x="{W-104}" y="26" font-size="11.5" font-weight="500" class="sub">Python 3.12</text>',
+        f'<rect x="0" y="44" width="{W}" height="24" fill="{t["accent"]}" style="animation:scanline 7s linear infinite"/>',
+        '</g>',
+    ]
+    for i, segs in enumerate(lines):
+        y = 78 + i * 26
+        spans = "".join(f'<tspan fill="{col}">{escape(txt)}</tspan>' for col, txt in segs)
+        out.append(
+            f'<g style="animation:looppop 10s ease {.15+i*.12:.2f}s infinite both">'
+            f'<text x="26" y="{y}" font-size="11.5" class="sub" style="font-family:{mono};opacity:.55">{i+1:02d}</text>'
+            f'<text x="56" y="{y}" font-size="13" style="font-family:{mono}">{spans}</text></g>'
+        )
+    out.append(
+        f'<g style="animation:looppop 10s ease 1.15s infinite both">'
+        f'<rect x="24" y="280" width="{W-48}" height="42" rx="12" fill="{t["tile"]}" stroke="{t["border"]}"/>'
+        f'<text x="42" y="305" font-size="12.5" style="font-family:{mono}">'
+        f'<tspan fill="{t["accent"]}">❯ </tspan>'
+        f'<tspan class="sub">python developer.py  →  </tspan>'
+        f'<tspan fill="{t["green"]}" font-weight="600">"Build. Break. Learn. Repeat."</tspan></text>'
+        f'<rect x="520" y="294" width="7" height="14" rx="1.5" fill="{t["accent"]}" style="animation:twinkle .95s steps(2) infinite"/></g>'
+    )
+    return wrap(W, h, "", "\n".join(out), t)
+
+
+def card_projects(d: dict, t: dict) -> str:
+    projects = [
+        ("Mini-Insta", "Backend · REST API", "Express, Prisma & PostgreSQL API with CRUD, models & errors", ["Node.js", "Express", "Prisma", "PostgreSQL"], t["accent"]),
+        ("Expense Tracker", "Web Application", "Clean expense-tracking interface built for practical web dev", ["HTML5", "CSS3", "JavaScript", "Web"], t["green"]),
+        ("SkyCast", "Frontend · Live API", "Interactive weather app powered by Open-Meteo live forecasts", ["React", "JavaScript", "Open-Meteo"], t["orange"]),
+        ("LeadGenAI", "AI Automation", "Automated lead-generation pipeline using n8n, Groq & Sheets", ["n8n", "Groq", "Google Sheets"], "#bf5af2"),
+    ]
+    bw, bh, gap = 380, 128, 16
+    h = 92 + 2 * bh + gap + 24
+    defs, out = [], [heading("Featured projects", "Highlighted builds · click repository links below to explore")]
+    for i, (name, kind, desc, tags, col) in enumerate(projects):
+        r, c = divmod(i, 2)
+        bx, by = PAD + c * (bw + gap), 92 + r * (bh + gap)
+        defs.append(f'<clipPath id="pc{i}"><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="16"/></clipPath>')
+        out.append(
+            f'<g style="animation:looppop 10s ease {.15+i*.12:.2f}s infinite both">'
+            f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="16" fill="{t["tile"]}"/>'
+            f'<g clip-path="url(#pc{i})"><rect x="{bx}" y="{by}" width="64" height="{bh}" fill="{col}" opacity=".14" '
+            f'style="animation:sweep 6.5s ease-in-out {1.0+i*.45:.2f}s infinite"/>'
+            f'<rect x="{bx}" y="{by+bh-3}" width="{bw}" height="3" fill="{col}" opacity=".55" '
+            f'style="transform-box:fill-box;transform-origin:0 50%;animation:loopgrowx 10s cubic-bezier(.2,.8,.2,1) {.25+i*.1:.2f}s infinite both"/></g>'
+            f'<circle cx="{bx+20}" cy="{by+24}" r="4.5" fill="{col}" style="transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out {i*.3:.2f}s infinite"/>'
+            f'<text x="{bx+33}" y="{by+29}" font-size="15.5" font-weight="600" style="fill:{t["accent"]}">{escape(name)}</text>'
+            f'<text x="{bx+bw-18}" y="{by+28}" font-size="11" font-weight="500" text-anchor="end" class="sub">{escape(kind)}</text>'
+            f'<text x="{bx+18}" y="{by+54}" font-size="12" class="sub">{escape(short(desc, 54))}</text>'
+        )
+        px = bx + 18
+        for tag in tags:
+            tw = round(16 + len(tag) * 6.5)
+            out.append(
+                f'<rect x="{px}" y="{by+78}" width="{tw}" height="24" rx="12" fill="{t["bg"]}" stroke="{t["border"]}"/>'
+                f'<text x="{px+tw/2:.1f}" y="{by+93.5}" font-size="11" font-weight="500" text-anchor="middle">{escape(tag)}</text>'
+            )
+            px += tw + 7
+        out.append("</g>")
+    return wrap(W, h, "", f"<defs>{''.join(defs)}</defs>" + "\n".join(out), t)
+
+
+def card_mission(d: dict, t: dict) -> str:
+    goals = [
+        ("DSA & Competitive Programming", "Daily consistency on Codeforces & LeetCode", "Active", t["accent"]),
+        ("C++ & Algorithms", "Mastering trees, graphs, heaps & DP", "Active", t["green"]),
+        ("Real-World Software", "Building products that solve real problems", "Shipping", t["orange"]),
+        ("Open Source", "Reading real codebases & shipping PRs", "Exploring", t["accent"]),
+        ("GSoC 2027", "Preparing early with meaningful contributions", "2027 Goal", t["green"]),
+        ("SWE Internships", "Working toward impactful engineering roles", "Target", "#bf5af2"),
+    ]
+    bw, bh, gap = 380, 74, 14
+    h = 92 + 3 * bh + 2 * gap + 24
+    defs, out = [], [heading("Current mission", "2026–2027 engineering roadmap & focus areas")]
+    for i, (title, sub, badge, col) in enumerate(goals):
+        r, c = divmod(i, 2)
+        bx, by = PAD + c * (bw + gap), 92 + r * (bh + gap)
+        defs.append(f'<clipPath id="mc{i}"><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="15"/></clipPath>')
+        bw_badge = round(18 + len(badge) * 6.4)
+        out.append(
+            f'<g style="animation:looppop 10s ease {.15+i*.1:.2f}s infinite both">'
+            f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="15" fill="{t["tile"]}"/>'
+            f'<g clip-path="url(#mc{i})"><rect x="{bx}" y="{by}" width="54" height="{bh}" fill="{col}" opacity=".12" '
+            f'style="animation:sweep 7s ease-in-out {1.1+i*.4:.2f}s infinite"/></g>'
+            f'<circle cx="{bx+26}" cy="{by+bh/2}" r="11" fill="none" stroke="{col}" stroke-width="1.5" stroke-dasharray="4 3" '
+            f'style="transform-box:fill-box;transform-origin:center;animation:spin 9s linear infinite"/>'
+            f'<circle cx="{bx+26}" cy="{by+bh/2}" r="4" fill="{col}" '
+            f'style="transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out {i*.3:.2f}s infinite"/>'
+            f'<text x="{bx+48}" y="{by+30}" font-size="13.5" font-weight="600">{escape(title)}</text>'
+            f'<text x="{bx+48}" y="{by+50}" font-size="11.5" class="sub">{escape(sub)}</text>'
+            f'<rect x="{bx+bw-bw_badge-14}" y="{by+25}" width="{bw_badge}" height="22" rx="11" fill="{t["bg"]}" stroke="{t["border"]}"/>'
+            f'<text x="{bx+bw-bw_badge/2-14:.1f}" y="{by+39.5}" font-size="10.5" font-weight="600" text-anchor="middle" style="fill:{col}">{escape(badge)}</text></g>'
+        )
+    return wrap(W, h, "", f"<defs>{''.join(defs)}</defs>" + "\n".join(out), t)
+
+
+def card_divider(d: dict, t: dict) -> str:
+    h = 20
+    body = f"""
+<defs>
+  <linearGradient id="dg" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="{t['accent']}" stop-opacity="0"/>
+    <stop offset=".5" stop-color="{t['accent']}" stop-opacity=".95"/>
+    <stop offset="1" stop-color="{t['green']}" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="dc"><rect x="{PAD}" y="8" width="{W-2*PAD}" height="4" rx="2"/></clipPath>
+</defs>
+<rect x="{PAD}" y="9" width="{W-2*PAD}" height="2" rx="1" fill="{t['border']}" opacity=".55"/>
+<g clip-path="url(#dc)">
+  <rect x="0" y="8" width="140" height="4" rx="2" fill="url(#dg)" style="animation:glide 3.6s ease-in-out infinite"/>
+</g>
+<circle cx="{W//2}" cy="10" r="3.5" fill="{t['accent']}" style="transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite"/>
+"""
+    return wrap(W, h, "", body, t, card=False)
+
+
+def card_highlights(d: dict, t: dict) -> str:
+    items = [
+        ("B.Tech CSE", "Newton School of Tech · ADYPU", t["accent"], "chip"),
+        ("National Rank #3", "Drumming · Rhythm & precision", t["orange"], "eq"),
+        ("State-Level", "Badminton · Competitive drive", t["green"], "arc"),
+        ("DSA & CP in C++", "Algorithmic problem solving", t["accent"], "ring"),
+        ("Open Source", "Preparing for GSoC 2027", t["green"], "orbit"),
+        ("Full-Stack + AI", "Backend, DBs & n8n automation", "#bf5af2", "pipe"),
+    ]
+    tw, th, gap = 248, 88, 16
+    h = 92 + 2 * th + gap + 24
+    defs, out = [], [heading("Beyond the code", "Highlights, academics & competitive mindset")]
+    for i, (title, sub, col, kind) in enumerate(items):
+        r, c = divmod(i, 3)
+        x, y = PAD + c * (tw + gap), 92 + r * (th + gap)
+        defs.append(f'<clipPath id="hc{i}"><rect x="{x}" y="{y}" width="{tw}" height="{th}" rx="16"/></clipPath>')
+        ix, iy = x + 26, y + 32
+        if kind == "eq":
+            glyph = "".join(
+                f'<rect x="{ix-10+k*5}" y="{iy-8}" width="3" height="16" rx="1.5" fill="{col}" '
+                f'style="transform-box:fill-box;transform-origin:50% 100%;animation:barsway {.8+(k%3)*.2:.2f}s ease-in-out {k*.1:.2f}s infinite"/>'
+                for k in range(4)
+            )
+        elif kind == "arc":
+            glyph = (
+                f'<path d="M{ix-10},{iy+6} Q{ix},{iy-12} {ix+10},{iy+6}" fill="none" stroke="{col}" stroke-width="2" stroke-linecap="round" '
+                f'pathLength="1" stroke-dasharray="1" style="animation:loopdraw 4s ease infinite"/>'
+                f'<circle cx="{ix+10}" cy="{iy+6}" r="3" fill="{col}" style="transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite"/>'
+            )
+        elif kind == "orbit":
+            glyph = (
+                f'<circle cx="{ix}" cy="{iy}" r="11" fill="none" stroke="{col}" stroke-width="1.5" stroke-dasharray="5 3" '
+                f'style="transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite"/>'
+                f'<circle cx="{ix}" cy="{iy}" r="3.5" fill="{col}" style="transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite"/>'
+            )
+        elif kind == "pipe":
+            glyph = (
+                f'<line x1="{ix-10}" y1="{iy}" x2="{ix+10}" y2="{iy}" stroke="{col}" stroke-width="2" stroke-dasharray="3 2"/>'
+                f'<circle cx="{ix-10}" cy="{iy}" r="3" fill="{col}" style="transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-in-out infinite"/>'
+                f'<circle cx="{ix+10}" cy="{iy}" r="3" fill="{col}" style="transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-in-out .6s infinite"/>'
+            )
+        elif kind == "ring":
+            glyph = (
+                f'<circle cx="{ix}" cy="{iy}" r="10" fill="none" stroke="{col}" stroke-width="2" pathLength="1" stroke-dasharray="1" '
+                f'style="animation:loopdraw 5s ease infinite"/>'
+                f'<text x="{ix}" y="{iy+3.5}" font-size="9" font-weight="700" text-anchor="middle" style="fill:{col}">{{}}</text>'
+            )
+        else:
+            glyph = (
+                f'<rect x="{ix-9}" y="{iy-9}" width="18" height="18" rx="4" fill="none" stroke="{col}" stroke-width="1.8"/>'
+                f'<circle cx="{ix}" cy="{iy}" r="4" fill="{col}" style="transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite"/>'
+            )
+        out.append(
+            f'<g style="animation:looppop 10s ease {.12+i*.09:.2f}s infinite both">'
+            f'<rect x="{x}" y="{y}" width="{tw}" height="{th}" rx="16" fill="{t["tile"]}"/>'
+            f'<g clip-path="url(#hc{i})"><rect x="{x}" y="{y}" width="52" height="{th}" fill="{col}" opacity=".13" '
+            f'style="animation:sweep 6.5s ease-in-out {1.0+i*.4:.2f}s infinite"/></g>'
+            f'<rect x="{x+12}" y="{y+18}" width="28" height="28" rx="9" fill="{t["bg"]}" stroke="{t["border"]}"/>'
+            f'{glyph}'
+            f'<text x="{x+50}" y="{y+31}" font-size="14" font-weight="600">{escape(title)}</text>'
+            f'<text x="{x+16}" y="{y+66}" font-size="11.5" class="sub">{escape(sub)}</text></g>'
+        )
+    return wrap(W, h, "", f"<defs>{''.join(defs)}</defs>" + "\n".join(out), t)
+
+
+def card_learning(d: dict, t: dict) -> str:
+    rows = [
+        ("DSA", "Trees, heaps, graphs, backtracking & DP", 86, t["accent"]),
+        ("Competitive Programming", "C++ & algorithmic problem-solving", 82, t["green"]),
+        ("Backend Development", "Node.js, Express.js & REST APIs", 88, t["orange"]),
+        ("Databases & ORM", "PostgreSQL, MongoDB & Prisma", 80, t["accent"]),
+        ("Open Source", "Reading codebases, issues & PRs", 68, t["green"]),
+        ("Automation & AI", "n8n workflows & AI API integrations", 76, "#bf5af2"),
+    ]
+    bw, bh, gap = 380, 68, 14
+    h = 92 + 3 * bh + 2 * gap + 24
+    defs, out = [], [heading("What I'm learning right now", "Active practice areas & engineering momentum")]
+    for i, (title, sub, pct, col) in enumerate(rows):
+        r, c = divmod(i, 2)
+        bx, by = PAD + c * (bw + gap), 92 + r * (bh + gap)
+        bar_w = bw - 36
+        fill_w = round(bar_w * pct / 100)
+        defs.append(f'<clipPath id="lc{i}"><rect x="{bx+18}" y="{by+48}" width="{fill_w}" height="6" rx="3"/></clipPath>')
+        out.append(
+            f'<g style="animation:looppop 10s ease {.12+i*.08:.2f}s infinite both">'
+            f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="15" fill="{t["tile"]}"/>'
+            f'<circle cx="{bx+22}" cy="{by+22}" r="4" fill="{col}" style="transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out {i*.25:.2f}s infinite"/>'
+            f'<text x="{bx+34}" y="{by+26}" font-size="13" font-weight="600">{escape(title)}</text>'
+            f'<text x="{bx+bw-18}" y="{by+26}" font-size="11.5" font-weight="600" text-anchor="end" style="fill:{col}">{pct}%</text>'
+            f'<text x="{bx+18}" y="{by+41}" font-size="11" class="sub">{escape(sub)}</text>'
+            f'<rect x="{bx+18}" y="{by+48}" width="{bar_w}" height="6" rx="3" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width=".6"/>'
+            f'<rect x="{bx+18}" y="{by+48}" width="{fill_w}" height="6" rx="3" fill="{col}" '
+            f'style="transform-box:fill-box;transform-origin:0 50%;animation:loopgrowx 10s cubic-bezier(.2,.8,.2,1) {.25+i*.08:.2f}s infinite both"/>'
+            f'<g clip-path="url(#lc{i})"><rect x="{bx+18}" y="{by+48}" width="44" height="6" fill="#ffffff" opacity=".45" '
+            f'style="animation:sweep 4.5s ease-in-out {1.0+i*.35:.2f}s infinite"/></g></g>'
+        )
+    return wrap(W, h, "", f"<defs>{''.join(defs)}</defs>" + "\n".join(out), t)
+
+
 def card_footer(d: dict, t: dict) -> str:
-    h = 96
+    h = 110
     quote = "The best way to learn is to build something, break it, and understand why."
-    w1 = f"M0,74 Q105,56 210,74 T420,74 T630,74 T840,74 T1050,74 T1260,74 L1260,{h} L0,{h} Z"
-    w2 = f"M0,80 Q105,90 210,80 T420,80 T630,80 T840,80 T1050,80 T1260,80 L1260,{h} L0,{h} Z"
+    w1 = f"M0,84 Q105,64 210,84 T420,84 T630,84 T840,84 T1050,84 T1260,84 L1260,{h} L0,{h} Z"
+    w2 = f"M0,90 Q105,102 210,90 T420,90 T630,90 T840,90 T1050,90 T1260,90 L1260,{h} L0,{h} Z"
+    pulse_line = (
+        f"M32,20 L310,20 L330,10 L345,30 L360,14 L375,20 L465,20 L480,10 L495,30 L510,14 L525,20 L{W-32},20"
+    )
     eq = "".join(
-        f'<rect x="{34+i*7}" y="30" width="3.5" height="18" rx="1.75" fill="{col}" opacity=".75" '
+        f'<rect x="{34+i*7}" y="40" width="3.5" height="20" rx="1.75" fill="{col}" opacity=".78" '
         f'style="transform-box:fill-box;transform-origin:50% 100%;animation:barsway {1.1+(i%3)*.25:.2f}s ease-in-out {i*.12:.2f}s infinite"/>'
         for i, col in enumerate((t["accent"], t["green"], t["orange"], t["accent"], t["green"]))
     )
     eq_r = "".join(
-        f'<rect x="{W-68+i*7}" y="30" width="3.5" height="18" rx="1.75" fill="{col}" opacity=".75" '
+        f'<rect x="{W-68+i*7}" y="40" width="3.5" height="20" rx="1.75" fill="{col}" opacity=".78" '
         f'style="transform-box:fill-box;transform-origin:50% 100%;animation:barsway {1.1+((4-i)%3)*.25:.2f}s ease-in-out {i*.14:.2f}s infinite"/>'
         for i, col in enumerate((t["green"], t["accent"], t["orange"], t["green"], t["accent"]))
     )
@@ -727,24 +1005,32 @@ def card_footer(d: dict, t: dict) -> str:
     body = f"""
 <defs><clipPath id="fc"><rect width="{W}" height="{h}" rx="22"/></clipPath></defs>
 <g clip-path="url(#fc)">
-  <path class="fw1" d="{w1}" fill="{t['accent']}" opacity=".11"/>
+  <path class="fw1" d="{w1}" fill="{t['accent']}" opacity=".12"/>
   <path class="fw2" d="{w2}" fill="{t['green']}" opacity=".11"/>
+  <path d="{pulse_line}" fill="none" stroke="{t['accent']}" stroke-width="1.3" opacity=".35" pathLength="1" stroke-dasharray="1" style="animation:loopdraw 7s ease infinite"/>
   {eq}
   {eq_r}
 </g>
-<text x="{W//2}" y="44" font-size="13.5" font-style="italic" font-weight="500" text-anchor="middle" class="sub fade">{escape(quote)}</text>
+<text x="{W//2}" y="53" font-size="13.5" font-style="italic" font-weight="500" text-anchor="middle" class="sub fade">{escape(quote)}</text>
+<text x="{W//2}" y="76" font-size="11.5" font-weight="500" text-anchor="middle" style="fill:{t['accent']};animation:twinkle 3.5s ease-in-out infinite">@Abhi-2206  ·  Build · Break · Learn · Repeat</text>
 """
     return wrap(W, h, css, body, t)
 
 
 CARDS = {
     "banner": card_banner,
+    "about": card_about,
+    "highlights": card_highlights,
     "stack": card_stack,
+    "learning": card_learning,
     "overview": card_overview,
     "heatmap": card_heatmap,
     "monthly": card_monthly,
     "languages": card_languages,
     "repos": card_repos,
+    "projects": card_projects,
+    "mission": card_mission,
+    "divider": card_divider,
     "footer": card_footer,
 }
 

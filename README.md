@@ -156,6 +156,11 @@ Second-year CS student who likes building useful software, understanding how sys
 
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+  <img src="assets/footer-light.svg" alt="The best way to learn is to build something, break it, and understand why." width="100%">
+</picture>
+
 <sub><i>The best way to learn is to build something, break it, and understand why.</i></sub>
 
 </div>

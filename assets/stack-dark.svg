@@ -14,8 +14,13 @@
   @keyframes wave { 0%, 55%, 100% { transform: scale(1); } 68% { transform: scale(.4); } 80% { transform: scale(1); } }
   @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.9); opacity: .45; } }
   @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-  @keyframes sweep { 0% { transform: translateX(-90px) skewX(-18deg); } 35%, 100% { transform: translateX(260px) skewX(-18deg); } }
+  @keyframes sweep { 0% { transform: translateX(-90px) skewX(-18deg); } 35%, 100% { transform: translateX(460px) skewX(-18deg); } }
+  @keyframes sweepwide { 0% { transform: translateX(-160px) skewX(-18deg); } 45%, 100% { transform: translateX(960px) skewX(-18deg); } }
   @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes spinrev { to { transform: rotate(-360deg); } }
+  @keyframes slidewave { 0% { transform: translateX(0); } 100% { transform: translateX(-420px); } }
+  @keyframes barsway { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
 </style>
 <rect x=".5" y=".5" width="839" height="375" rx="22" fill="#000000" stroke="#2c2c2e"/>
 <defs><clipPath id="sc0"><rect x="32" y="92" width="380" height="122" rx="16"/></clipPath><clipPath id="sc1"><rect x="428" y="92" width="380" height="122" rx="16"/></clipPath><clipPath id="sc2"><rect x="32" y="230" width="380" height="122" rx="16"/></clipPath><clipPath id="sc3"><rect x="428" y="230" width="380" height="122" rx="16"/></clipPath></defs><text x="32" y="46" font-size="21" font-weight="600" letter-spacing="-.4" class="fade">Tech stack</text><text x="32" y="68" font-size="13" class="sub fade" style="animation-delay:.1s">Languages, frameworks, databases and tools</text>

@@ -316,8 +316,13 @@ def base_css(t: dict) -> str:
   @keyframes wave {{ 0%, 55%, 100% {{ transform: scale(1); }} 68% {{ transform: scale(.4); }} 80% {{ transform: scale(1); }} }}
   @keyframes pulse {{ 0%, 100% {{ transform: scale(1); opacity: 1; }} 50% {{ transform: scale(1.9); opacity: .45; }} }}
   @keyframes bob {{ 0%, 100% {{ transform: translateY(0); }} 50% {{ transform: translateY(-3px); }} }}
-  @keyframes sweep {{ 0% {{ transform: translateX(-90px) skewX(-18deg); }} 35%, 100% {{ transform: translateX(260px) skewX(-18deg); }} }}
+  @keyframes sweep {{ 0% {{ transform: translateX(-90px) skewX(-18deg); }} 35%, 100% {{ transform: translateX(460px) skewX(-18deg); }} }}
+  @keyframes sweepwide {{ 0% {{ transform: translateX(-160px) skewX(-18deg); }} 45%, 100% {{ transform: translateX(960px) skewX(-18deg); }} }}
   @keyframes twinkle {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: .35; }} }}
+  @keyframes spin {{ to {{ transform: rotate(360deg); }} }}
+  @keyframes spinrev {{ to {{ transform: rotate(-360deg); }} }}
+  @keyframes slidewave {{ 0% {{ transform: translateX(0); }} 100% {{ transform: translateX(-420px); }} }}
+  @keyframes barsway {{ 0%, 100% {{ transform: scaleY(.35); }} 50% {{ transform: scaleY(1); }} }}
 """
 
 
@@ -369,6 +374,10 @@ def card_banner(d: dict, t: dict) -> str:
   @keyframes blink {{ 50% {{ opacity: 0; }} }}
   .cur {{ animation-name: blink; }}
   .pill {{ fill: {t['tile']}; stroke: {t['border']}; }}
+  .ring1 {{ transform-origin: 730px 116px; animation: spin 28s linear infinite; }}
+  .ring2 {{ transform-origin: 730px 116px; animation: spinrev 18s linear infinite; }}
+  .wave1 {{ animation: slidewave 7s linear infinite; }}
+  .wave2 {{ animation: slidewave 11s linear infinite reverse; }}
 """
     tags, defs = [], []
     for i, line in enumerate(TAGLINES):
@@ -394,10 +403,18 @@ def card_banner(d: dict, t: dict) -> str:
             (740, 80, 3.5, t["orange"], 2, 7), (800, 140, 2.5, t["green"], 1.6, 5.5), (470, 70, 2.5, t["orange"], 2.6, 6),
         )
     )
+    wave_path1 = (
+        f"M0,222 Q105,204 210,222 T420,222 T630,222 T840,222 T1050,222 T1260,222 "
+        f"L1260,{h} L0,{h} Z"
+    )
+    wave_path2 = (
+        f"M0,228 Q105,238 210,228 T420,228 T630,228 T840,228 T1050,228 T1260,228 "
+        f"L1260,{h} L0,{h} Z"
+    )
     body = f"""
 <defs>
-  <radialGradient id="g1"><stop offset="0" stop-color="{t['accent']}" stop-opacity=".30"/><stop offset="1" stop-color="{t['accent']}" stop-opacity="0"/></radialGradient>
-  <radialGradient id="g2"><stop offset="0" stop-color="{t['green']}" stop-opacity=".26"/><stop offset="1" stop-color="{t['green']}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="g1"><stop offset="0" stop-color="{t['accent']}" stop-opacity=".34"/><stop offset="1" stop-color="{t['accent']}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="g2"><stop offset="0" stop-color="{t['green']}" stop-opacity=".28"/><stop offset="1" stop-color="{t['green']}" stop-opacity="0"/></radialGradient>
   <clipPath id="cl"><rect width="{W}" height="{h}" rx="22"/></clipPath>
   <clipPath id="pl"><rect x="{x0}" y="34" width="{pill_w:.0f}" height="28" rx="14"/></clipPath>
   {''.join(defs)}
@@ -405,10 +422,20 @@ def card_banner(d: dict, t: dict) -> str:
 <g clip-path="url(#cl)">
   <g class="orb1"><circle cx="520" cy="60" r="210" fill="url(#g1)"/></g>
   <g class="orb2"><circle cx="760" cy="200" r="190" fill="url(#g2)"/></g>
+  <g class="ring1" opacity=".32">
+    <circle cx="730" cy="116" r="88" fill="none" stroke="{t['accent']}" stroke-width="1.2" stroke-dasharray="6 8"/>
+    <circle cx="818" cy="116" r="3.5" fill="{t['accent']}"/>
+  </g>
+  <g class="ring2" opacity=".36">
+    <circle cx="730" cy="116" r="56" fill="none" stroke="{t['green']}" stroke-width="1.2" stroke-dasharray="4 6"/>
+    <circle cx="674" cy="116" r="3" fill="{t['green']}"/>
+  </g>
+  <path class="wave1" d="{wave_path1}" fill="{t['accent']}" opacity=".09"/>
+  <path class="wave2" d="{wave_path2}" fill="{t['green']}" opacity=".09"/>
   {dots}
 </g>
 <rect class="pill rise" x="{x0}" y="34" width="{pill_w:.0f}" height="28" rx="14"/>
-<g clip-path="url(#pl)"><rect x="{x0}" y="34" width="56" height="28" fill="{t['accent']}" opacity=".14" style="animation:sweep 5.5s ease-in-out 1s infinite"/></g>
+<g clip-path="url(#pl)"><rect x="{x0}" y="34" width="56" height="28" fill="{t['accent']}" opacity=".16" style="animation:sweep 5.5s ease-in-out 1s infinite"/></g>
 <circle class="rise" cx="{x0+16}" cy="48" r="4" fill="{t['green']}" style="transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite"/>
 <text class="rise sub" x="{x0+28}" y="52.5" font-size="12.5" font-weight="500" style="animation-delay:.1s">{escape(PILL)}</text>
 <text class="rise" x="{PAD+6}" y="140" font-size="58" font-weight="700" letter-spacing="-2" style="animation-delay:.2s">{escape(d['name'])}</text>
@@ -438,8 +465,10 @@ def card_overview(d: dict, t: dict) -> str:
         out.append(
             f'<g class="rise" style="animation-delay:{.15+i*.07:.2f}s">'
             f'<rect x="{x}" y="{y}" width="{tw}" height="{th}" rx="16" fill="{t["tile"]}"/>'
-            f'<g clip-path="url(#tc{i})"><rect x="{x}" y="{y}" width="46" height="{th}" fill="{t["accent"]}" opacity=".13" '
-            f'style="animation:sweep 6s ease-in-out {1+i*.45:.2f}s infinite"/></g>'
+            f'<g clip-path="url(#tc{i})"><rect x="{x}" y="{y}" width="52" height="{th}" fill="{color}" opacity=".15" '
+            f'style="animation:sweep 6s ease-in-out {1+i*.45:.2f}s infinite"/>'
+            f'<rect x="{x}" y="{y+th-3}" width="{tw}" height="3" fill="{color}" opacity=".55" '
+            f'style="transform-box:fill-box;transform-origin:0 50%;animation:loopgrowx 9s cubic-bezier(.2,.8,.2,1) {.2+i*.08:.2f}s infinite both"/></g>'
             f'<circle cx="{x+20}" cy="{y+24}" r="4" fill="{color}" '
             f'style="transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out {i*.3:.1f}s infinite"/>'
             f'<text x="{x+32}" y="{y+28}" font-size="12.5" font-weight="500" class="sub">{escape(label)}</text>'
@@ -577,6 +606,10 @@ def card_languages(d: dict, t: dict) -> str:
             f'style="transform-box:fill-box;transform-origin:0 50%;animation:loopgrowx 9s cubic-bezier(.2,.8,.2,1) {.15+i*.1:.2f}s infinite both"/>'
         )
         x += w
+    out.append(
+        f'<rect x="{PAD}" y="{bar_y}" width="90" height="{bar_h}" fill="#ffffff" opacity=".28" '
+        f'style="animation:sweepwide 5.5s ease-in-out 1.4s infinite"/>'
+    )
     out.append("</g>")
     for i, (name, color, size) in enumerate(langs):
         r, c = divmod(i, 2)
@@ -594,20 +627,24 @@ def card_repos(d: dict, t: dict) -> str:
     repos = d["top_repos"]
     row = 58
     h = 96 + len(repos) * row + 14
-    out = [heading("Top repositories", "Most starred, original work")]
+    defs, out = [], [heading("Top repositories", "Most starred, original work")]
     for i, r in enumerate(repos):
         y = 96 + i * row
+        defs.append(f'<clipPath id="rc{i}"><rect x="{PAD}" y="{y}" width="{W-2*PAD}" height="{row-10}" rx="14"/></clipPath>')
         out.append(
             f'<g style="animation:looppop 9s ease {.15+i*.1:.2f}s infinite both">'
             f'<rect x="{PAD}" y="{y}" width="{W-2*PAD}" height="{row-10}" rx="14" fill="{t["tile"]}"/>'
+            f'<g clip-path="url(#rc{i})"><rect x="{PAD}" y="{y}" width="84" height="{row-10}" fill="{t["accent"]}" opacity=".10" '
+            f'style="animation:sweepwide 6.5s ease-in-out {1.0+i*.45:.2f}s infinite"/></g>'
             f'<text x="{PAD+18}" y="{y+21}" font-size="14.5" font-weight="600" style="fill:{t["accent"]}">{escape(r["name"])}</text>'
             f'<text x="{PAD+18}" y="{y+38}" font-size="12" class="sub">{escape(short(r["desc"] or "No description yet", 72))}</text>'
-            f'<circle cx="{W-PAD-206}" cy="{y+(row-10)/2}" r="5" fill="{r["color"]}"/>'
+            f'<circle cx="{W-PAD-206}" cy="{y+(row-10)/2}" r="5" fill="{r["color"]}" '
+            f'style="transform-box:fill-box;transform-origin:center;animation:pulse 3s ease-in-out {i*.35:.2f}s infinite"/>'
             f'<text x="{W-PAD-195}" y="{y+(row-10)/2+4.5}" font-size="12.5" class="sub">{escape(r["lang"] or "—")}</text>'
             f'<text x="{W-PAD-82}" y="{y+(row-10)/2+4.5}" font-size="12.5" class="sub" style="animation:twinkle 2.6s ease-in-out {i*.35:.2f}s infinite">★ {r["stars"]}</text>'
             f'<text x="{W-PAD-40}" y="{y+(row-10)/2+4.5}" font-size="12.5" class="sub">⑂ {r["forks"]}</text></g>'
         )
-    return wrap(W, h, "", "\n".join(out), t)
+    return wrap(W, h, "", f"<defs>{''.join(defs)}</defs>" + "\n".join(out), t)
 
 
 def card_stack(d: dict, t: dict) -> str:
@@ -648,6 +685,38 @@ def card_stack(d: dict, t: dict) -> str:
     return wrap(W, h, "", f"<defs>{''.join(defs)}</defs>" + "\n".join(out), t)
 
 
+def card_footer(d: dict, t: dict) -> str:
+    h = 96
+    quote = "The best way to learn is to build something, break it, and understand why."
+    w1 = f"M0,74 Q105,56 210,74 T420,74 T630,74 T840,74 T1050,74 T1260,74 L1260,{h} L0,{h} Z"
+    w2 = f"M0,80 Q105,90 210,80 T420,80 T630,80 T840,80 T1050,80 T1260,80 L1260,{h} L0,{h} Z"
+    eq = "".join(
+        f'<rect x="{34+i*7}" y="30" width="3.5" height="18" rx="1.75" fill="{col}" opacity=".75" '
+        f'style="transform-box:fill-box;transform-origin:50% 100%;animation:barsway {1.1+(i%3)*.25:.2f}s ease-in-out {i*.12:.2f}s infinite"/>'
+        for i, col in enumerate((t["accent"], t["green"], t["orange"], t["accent"], t["green"]))
+    )
+    eq_r = "".join(
+        f'<rect x="{W-68+i*7}" y="30" width="3.5" height="18" rx="1.75" fill="{col}" opacity=".75" '
+        f'style="transform-box:fill-box;transform-origin:50% 100%;animation:barsway {1.1+((4-i)%3)*.25:.2f}s ease-in-out {i*.14:.2f}s infinite"/>'
+        for i, col in enumerate((t["green"], t["accent"], t["orange"], t["green"], t["accent"]))
+    )
+    css = """
+  .fw1 { animation: slidewave 8s linear infinite; }
+  .fw2 { animation: slidewave 12s linear infinite reverse; }
+"""
+    body = f"""
+<defs><clipPath id="fc"><rect width="{W}" height="{h}" rx="22"/></clipPath></defs>
+<g clip-path="url(#fc)">
+  <path class="fw1" d="{w1}" fill="{t['accent']}" opacity=".11"/>
+  <path class="fw2" d="{w2}" fill="{t['green']}" opacity=".11"/>
+  {eq}
+  {eq_r}
+</g>
+<text x="{W//2}" y="44" font-size="13.5" font-style="italic" font-weight="500" text-anchor="middle" class="sub fade">{escape(quote)}</text>
+"""
+    return wrap(W, h, css, body, t)
+
+
 CARDS = {
     "banner": card_banner,
     "stack": card_stack,
@@ -656,6 +725,7 @@ CARDS = {
     "monthly": card_monthly,
     "languages": card_languages,
     "repos": card_repos,
+    "footer": card_footer,
 }
 
 

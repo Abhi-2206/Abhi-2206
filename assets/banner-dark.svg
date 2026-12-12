@@ -61,6 +61,7 @@
   <radialGradient id="g1"><stop offset="0" stop-color="#2997ff" stop-opacity=".30"/><stop offset="1" stop-color="#2997ff" stop-opacity="0"/></radialGradient>
   <radialGradient id="g2"><stop offset="0" stop-color="#30d158" stop-opacity=".26"/><stop offset="1" stop-color="#30d158" stop-opacity="0"/></radialGradient>
   <clipPath id="cl"><rect width="840" height="240" rx="22"/></clipPath>
+  <clipPath id="pl"><rect x="40" y="34" width="320" height="28" rx="14"/></clipPath>
   <clipPath id="tp0"><rect class="ty0" x="40" y="168" width="445" height="38"/></clipPath><clipPath id="tp1"><rect class="ty1" x="40" y="168" width="381" height="38"/></clipPath><clipPath id="tp2"><rect class="ty2" x="40" y="168" width="392" height="38"/></clipPath><clipPath id="tp3"><rect class="ty3" x="40" y="168" width="392" height="38"/></clipPath>
 </defs>
 <g clip-path="url(#cl)">
@@ -68,8 +69,10 @@
   <g class="orb2"><circle cx="760" cy="200" r="190" fill="url(#g2)"/></g>
   <circle class="dot" cx="520" cy="150" r="3" fill="#2997ff" style="animation-delay:0s;animation-duration:5s"/><circle class="dot" cx="600" cy="95" r="4" fill="#30d158" style="animation-delay:1.2s;animation-duration:6.5s"/><circle class="dot" cx="690" cy="170" r="2.5" fill="#2997ff" style="animation-delay:0.6s;animation-duration:4.5s"/><circle class="dot" cx="740" cy="80" r="3.5" fill="#ff9f0a" style="animation-delay:2s;animation-duration:7s"/><circle class="dot" cx="800" cy="140" r="2.5" fill="#30d158" style="animation-delay:1.6s;animation-duration:5.5s"/><circle class="dot" cx="470" cy="70" r="2.5" fill="#ff9f0a" style="animation-delay:2.6s;animation-duration:6s"/>
 </g>
-<rect class="pill rise" x="40" y="34" width="304" height="28" rx="14"/>
-<text class="rise sub" x="192" y="53" font-size="12.5" font-weight="500" text-anchor="middle" style="animation-delay:.1s">B.Tech CSE  ·  Newton School of Technology</text>
+<rect class="pill rise" x="40" y="34" width="320" height="28" rx="14"/>
+<g clip-path="url(#pl)"><rect x="40" y="34" width="56" height="28" fill="#2997ff" opacity=".14" style="animation:sweep 5.5s ease-in-out 1s infinite"/></g>
+<circle class="rise" cx="56" cy="48" r="4" fill="#30d158" style="transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite"/>
+<text class="rise sub" x="68" y="52.5" font-size="12.5" font-weight="500" style="animation-delay:.1s">B.Tech CSE  ·  Newton School of Technology</text>
 <text class="rise" x="38" y="140" font-size="58" font-weight="700" letter-spacing="-2" style="animation-delay:.2s">Abhigyan Ganguly</text>
 <g class="tag" style="animation-delay:0.0s"><text x="40" y="196" font-size="22" font-weight="500" clip-path="url(#tp0)" style="fill:#98989d">Building things that solve real problems.</text><rect class="mv0" x="40" y="174" width="2.5" height="26" rx="1.2" fill="#2997ff"/></g><g class="tag" style="animation-delay:4.0s"><text x="40" y="196" font-size="22" font-weight="500" clip-path="url(#tp1)" style="fill:#98989d">Learning DSA one problem at a time.</text><rect class="mv1" x="40" y="174" width="2.5" height="26" rx="1.2" fill="#2997ff"/></g><g class="tag" style="animation-delay:8.0s"><text x="40" y="196" font-size="22" font-weight="500" clip-path="url(#tp2)" style="fill:#98989d">Exploring open source  ·  GSoC 2027.</text><rect class="mv2" x="40" y="174" width="2.5" height="26" rx="1.2" fill="#2997ff"/></g><g class="tag" style="animation-delay:12.0s"><text x="40" y="196" font-size="22" font-weight="500" clip-path="url(#tp3)" style="fill:#98989d">Turning ideas into working software.</text><rect class="mv3" x="40" y="174" width="2.5" height="26" rx="1.2" fill="#2997ff"/></g>
 

@@ -36,6 +36,23 @@ TAGLINES = [
     "Exploring open source  ·  GSoC 2027.",
     "Turning ideas into working software.",
 ]
+STACK = [
+    ("Languages", "#0071e3", [
+        ("Python", "#3572A5"), ("C++", "#f34b7d"), ("JavaScript", "#f1e05a"),
+        ("HTML5", "#e34c26"), ("CSS3", "#563d7c"),
+    ]),
+    ("Frontend & Backend", "#30b455", [
+        ("React", "#61dafb"), ("Node.js", "#339933"),
+        ("Express.js", "#8e8e93"), ("REST APIs", "#0071e3"),
+    ]),
+    ("Databases & ORM", "#ff9f0a", [
+        ("PostgreSQL", "#4169e1"), ("MongoDB", "#47a248"), ("Prisma", "#2d3748"),
+    ]),
+    ("Tools & Automation", "#bf5af2", [
+        ("Git", "#f05032"), ("GitHub", "#8e8e93"), ("VS Code", "#007acc"),
+        ("n8n", "#ea4b71"), ("AI APIs", "#30d158"),
+    ]),
+]
 OUT_DIR = Path(__file__).resolve().parent.parent / "assets"
 
 W = 840  # width of every card
@@ -140,10 +157,10 @@ def fetch_live(token: str) -> dict:
         pullRequests {{ totalCount }}
         issues {{ totalCount }}
         repositories(ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC,
-                     first: 100, orderBy: {{field: STARGAZERS, direction: DESC}}) {{
+                     first: 100, orderBy: {{field: PUSHED_AT, direction: DESC}}) {{
           totalCount
           nodes {{
-            name description stargazerCount forkCount
+            name description stargazerCount forkCount pushedAt
             primaryLanguage {{ name color }}
             languages(first: 10, orderBy: {{field: SIZE, direction: DESC}}) {{
               edges {{ size node {{ name color }} }}
@@ -165,7 +182,10 @@ def fetch_live(token: str) -> dict:
     }}"""
     u = gql(token, query, {"login": USERNAME, "from": iso(start), "to": iso(now)})["user"]
 
-    repos = u["repositories"]["nodes"]
+    repos = sorted(
+        u["repositories"]["nodes"],
+        key=lambda r: (-r["stargazerCount"], -r["forkCount"]),
+    )
     lang_size: dict[str, list] = {}
     for r in repos:
         for e in r["languages"]["edges"]:
@@ -366,7 +386,7 @@ def card_banner(d: dict, t: dict) -> str:
             f'<text x="{x0}" y="196" font-size="22" font-weight="500" clip-path="url(#tp{i})" style="fill:{t["sub"]}">{escape(line)}</text>'
             f'<rect class="mv{i}" x="{x0}" y="174" width="2.5" height="26" rx="1.2" fill="{t["accent"]}"/></g>'
         )
-    pill_w = 14 + len(PILL) * 6.9
+    pill_w = 34 + len(PILL) * 6.8
     dots = "".join(
         f'<circle class="dot" cx="{cx}" cy="{cy}" r="{r}" fill="{col}" style="animation-delay:{dl}s;animation-duration:{du}s"/>'
         for cx, cy, r, col, dl, du in (
@@ -379,6 +399,7 @@ def card_banner(d: dict, t: dict) -> str:
   <radialGradient id="g1"><stop offset="0" stop-color="{t['accent']}" stop-opacity=".30"/><stop offset="1" stop-color="{t['accent']}" stop-opacity="0"/></radialGradient>
   <radialGradient id="g2"><stop offset="0" stop-color="{t['green']}" stop-opacity=".26"/><stop offset="1" stop-color="{t['green']}" stop-opacity="0"/></radialGradient>
   <clipPath id="cl"><rect width="{W}" height="{h}" rx="22"/></clipPath>
+  <clipPath id="pl"><rect x="{x0}" y="34" width="{pill_w:.0f}" height="28" rx="14"/></clipPath>
   {''.join(defs)}
 </defs>
 <g clip-path="url(#cl)">
@@ -387,7 +408,9 @@ def card_banner(d: dict, t: dict) -> str:
   {dots}
 </g>
 <rect class="pill rise" x="{x0}" y="34" width="{pill_w:.0f}" height="28" rx="14"/>
-<text class="rise sub" x="{x0+pill_w/2:.0f}" y="53" font-size="12.5" font-weight="500" text-anchor="middle" style="animation-delay:.1s">{escape(PILL)}</text>
+<g clip-path="url(#pl)"><rect x="{x0}" y="34" width="56" height="28" fill="{t['accent']}" opacity=".14" style="animation:sweep 5.5s ease-in-out 1s infinite"/></g>
+<circle class="rise" cx="{x0+16}" cy="48" r="4" fill="{t['green']}" style="transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite"/>
+<text class="rise sub" x="{x0+28}" y="52.5" font-size="12.5" font-weight="500" style="animation-delay:.1s">{escape(PILL)}</text>
 <text class="rise" x="{PAD+6}" y="140" font-size="58" font-weight="700" letter-spacing="-2" style="animation-delay:.2s">{escape(d['name'])}</text>
 {''.join(tags)}
 """
@@ -587,8 +610,47 @@ def card_repos(d: dict, t: dict) -> str:
     return wrap(W, h, "", "\n".join(out), t)
 
 
+def card_stack(d: dict, t: dict) -> str:
+    bw, bh, gap = 380, 122, 16
+    h = 92 + 2 * bh + gap + 24
+    defs, out = [], [heading("Tech stack", "Languages, frameworks, databases and tools")]
+    item_idx = 0
+    for i, (cat, cat_color, items) in enumerate(STACK):
+        r, c = divmod(i, 2)
+        bx, by = PAD + c * (bw + gap), 92 + r * (bh + gap)
+        defs.append(f'<clipPath id="sc{i}"><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="16"/></clipPath>')
+        out.append(
+            f'<g class="rise" style="animation-delay:{.12+i*.08:.2f}s">'
+            f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="16" fill="{t["tile"]}"/>'
+            f'<g clip-path="url(#sc{i})"><rect x="{bx}" y="{by}" width="52" height="{bh}" fill="{cat_color}" opacity=".10" '
+            f'style="animation:sweep 7s ease-in-out {1.2+i*.5:.2f}s infinite"/></g>'
+            f'<circle cx="{bx+20}" cy="{by+24}" r="4" fill="{cat_color}" '
+            f'style="transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-in-out {i*.35:.2f}s infinite"/>'
+            f'<text x="{bx+32}" y="{by+28.5}" font-size="13" font-weight="600" class="sub">{escape(cat)}</text>'
+        )
+        px, py = bx + 18, by + 44
+        max_x = bx + bw - 18
+        for name, color in items:
+            pw = round(28 + len(name) * 7.2)
+            if px + pw > max_x:
+                px = bx + 18
+                py += 34
+            out.append(
+                f'<g style="animation:looppop 9s ease {.2+item_idx*.05:.2f}s infinite both">'
+                f'<rect x="{px}" y="{py}" width="{pw}" height="26" rx="13" fill="{t["bg"]}" stroke="{t["border"]}"/>'
+                f'<circle cx="{px+13}" cy="{py+13}" r="4" fill="{color}" '
+                f'style="transform-box:fill-box;transform-origin:center;animation:pulse 3s ease-in-out {item_idx*.2:.2f}s infinite"/>'
+                f'<text x="{px+23}" y="{py+17.2}" font-size="12" font-weight="500">{escape(name)}</text></g>'
+            )
+            px += pw + 8
+            item_idx += 1
+        out.append("</g>")
+    return wrap(W, h, "", f"<defs>{''.join(defs)}</defs>" + "\n".join(out), t)
+
+
 CARDS = {
     "banner": card_banner,
+    "stack": card_stack,
     "overview": card_overview,
     "heatmap": card_heatmap,
     "monthly": card_monthly,

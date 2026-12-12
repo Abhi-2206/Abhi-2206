@@ -62,8 +62,8 @@ Second-year CS student who likes building useful software, understanding how sys
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python,cpp,js,html,css,react,nodejs,express,postgres,mongodb,prisma,git,github,vscode&theme=dark&perline=14">
-  <img src="https://skillicons.dev/icons?i=python,cpp,js,html,css,react,nodejs,express,postgres,mongodb,prisma,git,github,vscode&theme=light&perline=14" alt="Python, C++, JavaScript, HTML, CSS, React, Node.js, Express, PostgreSQL, MongoDB, Prisma, Git, GitHub, VS Code">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <img src="assets/stack-light.svg" alt="Tech Stack: Python, C++, JavaScript, HTML5, CSS3, React, Node.js, Express.js, REST APIs, PostgreSQL, MongoDB, Prisma, Git, GitHub, VS Code, n8n, AI APIs" width="100%">
 </picture>
 
 <br>

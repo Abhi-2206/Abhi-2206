@@ -23,7 +23,7 @@
   @keyframes barsway { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
 </style>
 <rect x=".5" y=".5" width="839" height="271" rx="22" fill="#ffffff" stroke="#d2d2d7"/>
-<text x="32" y="46" font-size="21" font-weight="600" letter-spacing="-.4" class="fade">205 contributions in the last year</text><text x="32" y="68" font-size="13" class="sub fade" style="animation-delay:.1s">Current streak 1 day  ·  longest 6 days</text>
+<text x="32" y="46" font-size="21" font-weight="600" letter-spacing="-.4" class="fade">207 contributions in the last year</text><text x="32" y="68" font-size="13" class="sub fade" style="animation-delay:.1s">Current streak 1 day  ·  longest 6 days</text>
 <text x="60" y="102" font-size="11" class="sub fade">Dec</text>
 <rect x="60" y="196" width="11" height="11" rx="3" fill="#ebebef" style="transform-box:fill-box;transform-origin:center;animation:fade .5s ease 0.200s both, wave 6s ease-in-out 1.590s infinite"><title>0 contributions on 2025-12-13</title></rect>
 <rect x="74" y="112" width="11" height="11" rx="3" fill="#ebebef" style="transform-box:fill-box;transform-origin:center;animation:fade .5s ease 0.218s both, wave 6s ease-in-out 1.570s infinite"><title>0 contributions on 2025-12-14</title></rect>
@@ -401,7 +401,7 @@
 <rect x="788" y="154" width="11" height="11" rx="3" fill="#ebebef" style="transform-box:fill-box;transform-origin:center;animation:fade .5s ease 1.136s both, wave 6s ease-in-out 5.185s infinite"><title>0 contributions on 2026-12-09</title></rect>
 <rect x="788" y="168" width="11" height="11" rx="3" fill="#ebebef" style="transform-box:fill-box;transform-origin:center;animation:fade .5s ease 1.136s both, wave 6s ease-in-out 5.200s infinite"><title>0 contributions on 2026-12-10</title></rect>
 <rect x="788" y="182" width="11" height="11" rx="3" fill="#ebebef" style="transform-box:fill-box;transform-origin:center;animation:fade .5s ease 1.136s both, wave 6s ease-in-out 5.215s infinite"><title>0 contributions on 2026-12-11</title></rect>
-<rect x="788" y="196" width="11" height="11" rx="3" fill="#bdecc9" style="transform-box:fill-box;transform-origin:center;animation:fade .5s ease 1.136s both, wave 6s ease-in-out 5.230s infinite"><title>3 contributions on 2026-12-12</title></rect>
+<rect x="788" y="196" width="11" height="11" rx="3" fill="#bdecc9" style="transform-box:fill-box;transform-origin:center;animation:fade .5s ease 1.136s both, wave 6s ease-in-out 5.230s infinite"><title>5 contributions on 2026-12-12</title></rect>
 <text x="32" y="135.5" font-size="10.5" class="sub">Mon</text>
 <text x="32" y="163.5" font-size="10.5" class="sub">Wed</text>
 <text x="32" y="191.5" font-size="10.5" class="sub">Fri</text>

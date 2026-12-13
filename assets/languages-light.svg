@@ -29,8 +29,8 @@
 <defs><clipPath id="lb"><rect x="32" y="92" width="776" height="12" rx="6"/></clipPath></defs>
 <rect x="32" y="92" width="776" height="12" rx="6" fill="#f5f5f7"/>
 <g clip-path="url(#lb)">
-<rect x="32.0" y="92" width="767.0" height="12" fill="#f1e05a" style="transform-box:fill-box;transform-origin:0 50%;animation:loopgrowx 9s cubic-bezier(.2,.8,.2,1) 0.15s infinite both"/>
-<rect x="801.0" y="92" width="1.8" height="12" fill="#3572A5" style="transform-box:fill-box;transform-origin:0 50%;animation:loopgrowx 9s cubic-bezier(.2,.8,.2,1) 0.25s infinite both"/>
+<rect x="32.0" y="92" width="766.8" height="12" fill="#f1e05a" style="transform-box:fill-box;transform-origin:0 50%;animation:loopgrowx 9s cubic-bezier(.2,.8,.2,1) 0.15s infinite both"/>
+<rect x="800.8" y="92" width="2.0" height="12" fill="#3572A5" style="transform-box:fill-box;transform-origin:0 50%;animation:loopgrowx 9s cubic-bezier(.2,.8,.2,1) 0.25s infinite both"/>
 <rect x="804.8" y="92" width="1.0" height="12" fill="#663399" style="transform-box:fill-box;transform-origin:0 50%;animation:loopgrowx 9s cubic-bezier(.2,.8,.2,1) 0.35s infinite both"/>
 <rect x="807.0" y="92" width="1.0" height="12" fill="#e34c26" style="transform-box:fill-box;transform-origin:0 50%;animation:loopgrowx 9s cubic-bezier(.2,.8,.2,1) 0.45s infinite both"/>
 <rect x="807.5" y="92" width="1.0" height="12" fill="#012456" style="transform-box:fill-box;transform-origin:0 50%;animation:loopgrowx 9s cubic-bezier(.2,.8,.2,1) 0.55s infinite both"/>
